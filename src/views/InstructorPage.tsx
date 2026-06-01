@@ -20,9 +20,8 @@ import {
   useDeleteEventMutation,
   type Event,
   type CreateEventPayload,
-} from '@/store/apiSlice'
-import { useAuth } from '@/hooks/useAuth'
-import { translateError } from '@/hooks/useAuth'
+} from '../store/apiSlice'
+import { useAuth, translateError } from '../hooks/useAuth'
 
 interface EventFormData {
   title: string
@@ -244,12 +243,7 @@ const EventForm = ({ event, onClose, userId }: EventFormProps) => {
   )
 }
 
-interface InstructorEventCardProps {
-  event: Event
-  onEdit: () => void
-  onDelete: () => void
-  isDeleting: boolean
-}
+export default InstructorPage
 
 const InstructorEventCard = ({ event, onEdit, onDelete, isDeleting }: InstructorEventCardProps) => {
   const formatDate = (dateStr: string) => new Date(dateStr).toLocaleDateString('he-IL', { day: 'numeric', month: 'short', year: 'numeric' })
